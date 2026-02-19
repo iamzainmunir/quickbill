@@ -1,0 +1,41 @@
+# Auto-deploy backend and frontend to CapRover on push to master.
+# Add secrets in repo: Settings → Secrets and variables → Actions.
+
+name: Deploy to CapRover
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  deploy-backend:
+    name: Deploy API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create backend tarball
+        run: tar -czvf deploy.tar -C backend .
+
+      - name: Deploy to CapRover (API)
+        uses: caprover/deploy-from-github@v1.0.1
+        with:
+          server: ${{ secrets.CAPROVER_SERVER }}
+          app: ${{ secrets.CAPROVER_APP_API }}
+          token: ${{ secrets.CAPROVER_APP_TOKEN_API }}
+
+  deploy-frontend:
+    name: Deploy Web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create frontend tarball
+        run: tar -czvf deploy.tar -C frontend .
+
+      - name: Deploy to CapRover (Web)
+        uses: caprover/deploy-from-github@v1.0.1
+        with:
+          server: ${{ secrets.CAPROVER_SERVER }}
+          app: ${{ secrets.CAPROVER_APP_WEB }}
+          token: ${{ secrets.CAPROVER_APP_TOKEN_WEB }}

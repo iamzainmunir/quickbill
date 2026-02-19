@@ -1,0 +1,24 @@
+{
+  "name": "quickbill-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "lint:backend": "npm run lint --prefix backend",
+    "lint:frontend": "npm run lint --prefix frontend",
+    "lint:mobile": "cd mobile && flutter analyze",
+    "lint": "npm run lint:backend && npm run lint:frontend && npm run lint:mobile",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.10"
+  },
+  "lint-staged": {
+    "backend/src/**/*.ts": ["npm run lint:backend -- --fix"],
+    "frontend/src/**/*.{ts,tsx}": ["npm run format --prefix frontend", "npm run lint:frontend -- --fix"],
+    "mobile/lib/**/*.dart": ["npm run lint:mobile"]
+  }
+}

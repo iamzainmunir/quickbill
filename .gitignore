@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build / IDE
+dist/
+.next/
+out/
+build/
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env and secrets
+.env
+.env.local
+.env.*.local
+*.jks
+key.properties
+
+# Logs and OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Flutter
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/pubspec.lock
+
+# Vercel
+.vercel
+
+# Deploy docs (optional / local)
+*[Dd]eploy*.md
+DEPLOY*.md
